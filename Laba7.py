@@ -4,13 +4,13 @@ import sys, time
 def factorial(n):
     if n == 0:
         return 1
-    return n * factorial(n - 1)   # умножение после возврата — не хвостовой вызов
+    return n * factorial(n - 1)
 
 # Задание 2 — хвостовая рекурсия с аккумулятором
 def factorial_tail(n, acc=1):
     if n == 0:
         return acc
-    return factorial_tail(n - 1, acc * n)   # последняя операция — рекурсивный вызов
+    return factorial_tail(n - 1, acc * n)
 
 # Совпадение результатов
 for n in [0, 1, 5, 10, 20]:
