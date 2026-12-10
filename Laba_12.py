@@ -1,8 +1,7 @@
-# ОБЩИЕ ТЕСТОВЫЕ ДАННЫЕ
 STUDENTS = [("Анна", 4.2), ("Борис", 3.8), ("Вера", 4.9), ("Глеб", 4.0)]
 EXPECTED = [("Вера", 4.9), ("Анна", 4.2), ("Глеб", 4.0), ("Борис", 3.8)]
 
-# РЕАЛИЗАЦИЯ 1 — ПРОЦЕДУРНАЯ ПАРАДИГМА
+# ПРОЦЕДУРНАЯ ПАРАДИГМА
 def merge(left, right):
     result = []
     i = j = 0
@@ -30,7 +29,7 @@ def merge_sort(students):
     right = merge_sort(students[mid:])
     return merge(left, right)
 
-# РЕАЛИЗАЦИЯ 2 — ФУНКЦИОНАЛЬНАЯ ПАРАДИГМА
+# ФУНКЦИОНАЛЬНАЯ ПАРАДИГМА
 def merge_fp(left, right):
     if not left:
         return right
@@ -49,7 +48,6 @@ def merge_sort_fp(students):
     return merge_fp(merge_sort_fp(students[:mid]),
                     merge_sort_fp(students[mid:]))
 
-# ДЕМОНСТРАЦИЯ И СРАВНЕНИЕ
 def main():
     print("=" * 60)
     print("ЛР № 12. Вариант 1 (И1): merge sort студентов по баллу")
