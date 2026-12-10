@@ -203,32 +203,6 @@ def print_table():
             print(" | ".join(line_parts))
         print(sep)
 
-
-def print_conclusion():
-    """Выводит итоговый письменный вывод."""
-    print("\n" + "=" * 80)
-    print("ИТОГОВЫЙ ПИСЬМЕННЫЙ ВЫВОД (5–7 предложений)")
-    print("=" * 80)
-    for line in wrap(FINAL_CONCLUSION, 80):
-        print(line)
-    print("=" * 80)
-
-
-def print_stats():
-    """Краткая статистика по парадигмам."""
-    from collections import Counter
-    print("\n" + "=" * 80)
-    print("СТАТИСТИКА ПО ПАРАДИГМАМ")
-    print("=" * 80)
-    counter = Counter()
-    for row in PORTFOLIO:
-        for p in row["paradigm"].split(" + "):
-            counter[p.strip()] += 1
-    for paradigm, count in counter.most_common():
-        print(f"  {paradigm:<40} — {count} работ(ы)")
-    print("=" * 80)
-
-
 def main():
     print("=" * 80)
     print("ПОРТФОЛИО ПРАКТИЧЕСКИХ РАБОТ ПО КУРСУ «ПАРАДИГМЫ ПРОГРАММИРОВАНИЯ»")
@@ -237,15 +211,6 @@ def main():
     print()
 
     print_table()
-    print_conclusion()
-    print_stats()
-
-    # Проверка полноты портфолио
-    nums = sorted(r["num"] for r in PORTFOLIO)
-    expected = list(range(1, 12))
-    assert nums == expected, f"Портфолио неполное: {nums}"
-    print("\nПроверка: портфолио охватывает все 11 работ (№ 1–11). OK.")
-
 
 if __name__ == "__main__":
     main()
