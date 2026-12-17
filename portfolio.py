@@ -153,8 +153,7 @@ FINAL_CONCLUSION = (
 )
 
 
-# ---------- ФУНКЦИИ ВЫВОДА ----------
-
+# ФУНКЦИИ ВЫВОДА
 def wrap(text: str, width: int) -> list[str]:
     """Переносит текст по словам на строки шириной не более width."""
     words = text.split()
@@ -182,15 +181,12 @@ def print_table():
         ("Что добавила к пониманию", 35, lambda r: r["insight"]),
     ]
 
-    # Заголовок
     header = " | ".join(name.ljust(width) for name, width, _ in cols)
     sep = "-+-".join("-" * width for _, width, _ in cols)
     print(header)
     print(sep)
 
-    # Строки
     for row in PORTFOLIO:
-        # Для каждой ячейки — список строк после переноса
         cells = []
         for _, width, getter in cols:
             cells.append(wrap(getter(row), width))
