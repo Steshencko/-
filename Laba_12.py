@@ -48,13 +48,8 @@ def merge_sort_fp(students):
                     merge_sort_fp(students[mid:]))
 
 def main():
-    print("=" * 60)
-    print("ЛР № 12. Вариант 1 (И1): merge sort студентов по баллу")
-    print("Парадигмы: процедурная + функциональная")
-    print("=" * 60)
     print("Входные данные:", STUDENTS)
     print("Ожидаемый результат:", EXPECTED)
-    print("=" * 60)
 
     proc_result = merge_sort(STUDENTS)
     print("\n[1] Процедурная реализация (индексы, накопитель, while):")
@@ -64,14 +59,12 @@ def main():
     print("\n[2] Функциональная реализация (рекурсия, без циклов):")
     print("    ", fp_result)
 
-    print("\n" + "-" * 60)
     print("Сравнение результатов:")
     print("    Процедурная  == Функциональная:", proc_result == fp_result)
     print("    Обе == ожидаемый результат:      ",
           proc_result == fp_result == EXPECTED)
     assert proc_result == fp_result == EXPECTED, "Результаты различаются!"
     print("    Проверка assert пройдена: результаты идентичны.")
-    print("-" * 60)
 
 
 if __name__ == "__main__":
