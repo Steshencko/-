@@ -20,7 +20,6 @@ def merge(left, right):
         j += 1
     return result
 
-
 def merge_sort(students):
     if len(students) <= 1:
         return students
