@@ -1,12 +1,12 @@
 import sys, time
 
-# Задание 1 — обычная рекурсия
+# Обычная рекурсия
 def factorial(n):
     if n == 0:
         return 1
     return n * factorial(n - 1)
 
-# Задание 2 — хвостовая рекурсия с аккумулятором
+# Хвостовая рекурсия с аккумулятором
 def factorial_tail(n, acc=1):
     if n == 0:
         return acc
@@ -17,7 +17,6 @@ for n in [0, 1, 5, 10, 20]:
     assert factorial(n) == factorial_tail(n)
 print("Результаты совпадают:", [factorial(n) for n in (0, 5, 10)])
 
-# Максимальная глубина
 sys.setrecursionlimit(100000)
 
 def max_depth(f):
@@ -33,7 +32,6 @@ def max_depth(f):
 print("max n обычная:  ", max_depth(factorial))
 print("max n хвостовая:", max_depth(factorial_tail))
 
-# Время
 sys.setrecursionlimit(5000)
 n = 900
 t0 = time.perf_counter(); factorial(n);      t1 = time.perf_counter()
